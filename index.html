@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pickle | Turn your influence into a lifestyle brand</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              pickle: {
+                50: "#f0fdf4",
+                100: "#dcfce7",
+                200: "#bbf7d0",
+                300: "#86efac",
+                400: "#4ade80",
+                500: "#22c55e",
+                600: "#16a34a",
+                700: "#15803d",
+                800: "#166534",
+                900: "#14532d",
+                accent: "#0F6B58",
+              },
+              cream: "#F9F8F3",
+            },
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+              serif: ["Instrument Serif", "serif"],
+            },
+            backdropBlur: {
+              xs: "2px",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-slide-up {
+        animation: slideUp 0.5s ease-out forwards;
+      }
+      .float-animation {
+        animation: float 4s ease-in-out infinite;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .text-balance {
+        text-wrap: balance;
+      }
+      .gradient-bg {
+        background: radial-gradient(
+            circle at top right,
+            rgba(134, 239, 172, 0.2),
+            transparent
+          ),
+          radial-gradient(
+            circle at bottom left,
+            rgba(15, 107, 88, 0.05),
+            transparent
+          );
+      }
+      .auto-dm-chat {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+      .status-pulse {
+        position: relative;
+      }
+      .status-pulse::after {
+        content: "";
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: #22c55e;
+        border-radius: 50%;
+        left: -12px;
+        top: 50%;
+        transform: translateY(-50%);
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+        }
+      }
+      .feature-card-green {
+        background-color: #a7f3d0; /* Emerald 200/300 mix */
+        border-radius: 40px;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+      }
+      /* Lightened the feature card backgrounds and updated styles for the new layout */
+      .feature-card-light {
+        background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+        border-radius: 48px;
+        border: 1px solid rgba(134, 239, 172, 0.2);
+      }
+      .chat-bubble {
+        background: #1a1a1a;
+        color: white;
+        padding: 12px 16px;
+        border-radius: 16px;
+        font-size: 14px;
+        max-width: 240px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+      .chat-bubble-action {
+        background: #7c3aed;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 12px;
+        font-size: 14px;
+        margin-top: 8px;
+        display: inline-block;
+      }
+      .notif-badge {
+        background: #ff0000;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        box-shadow: 0 4px 12px rgba(255, 0, 0, 0.3);
+      }
+
+      /* Marquee */
+      .marquee {
+        display: flex;
+        overflow: hidden;
+        user-select: none;
+      }
+
+      .marquee-content {
+        display: flex;
+        animation: scroll 30s linear infinite;
+      }
+
+      @keyframes scroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Add creators marquee with reverse direction */
+      .creators-marquee {
+        display: flex;
+        overflow: hidden;
+        user-select: none;
+      }
+
+      .creators-marquee-content {
+        display: flex;
+        animation: scroll-reverse 35s linear infinite;
+      }
+
+      @keyframes scroll-reverse {
+        from {
+          transform: translateX(-50%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      .creator-card {
+        transform: rotate(-6deg);
+        transition: all 0.4s ease;
+      }
+
+      .creator-card:nth-child(even) {
+        transform: rotate(4deg);
+      }
+
+      .creator-card:nth-child(3n) {
+        transform: rotate(-3deg);
+      }
+
+      .creator-card:hover {
+        transform: rotate(0deg) scale(1.05);
+        z-index: 10;
+      }
+    </style>
+  </head>
+  <body class="bg-cream text-gray-900 font-sans selection:bg-pickle-200">
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 px-4 md:px-6 py-4">
+      <div
+        class="max-w-7xl mx-auto flex items-center justify-between glass rounded-full px-4 md:px-6 py-3 border border-pickle-100 shadow-sm"
+      >
+        <div class="flex items-center gap-2">
+          <!-- <div class="w-8 h-8 flex items-center justify-center"> -->
+          <img
+            src="https://d3gja8ibqmfnox.cloudfront.net/static/images/logo/pickle_christmas_logo.png"
+            alt="Pickle Logo"
+            class="w-13 h-10 object-contain"
+          />
+        </div>
+
+        <div
+          class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-600"
+        >
+          <a href="#features" class="hover:text-pickle-accent transition-colors"
+            >Features</a
+          >
+          <a href="#autodm" class="hover:text-pickle-accent transition-colors"
+            >AutoDM</a
+          >
+          <a href="#showcase" class="hover:text-pickle-accent transition-colors"
+            >Showcase</a
+          >
+          <a href="#pricing" class="hover:text-pickle-accent transition-colors"
+            >Pricing</a
+          >
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="#"
+            class="hidden sm:block text-sm font-semibold px-4 py-2 hover:text-pickle-accent transition-colors"
+            >Log in</a
+          >
+          <a
+            href="#"
+            class="bg-pickle-accent text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:opacity-90 transition-all shadow-md shadow-pickle-900/10"
+            >Get started</a
+          >
+          <button class="lg:hidden p-2 text-gray-600">
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16m-7 6h7"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      class="relative pt-32 pb-16 md:pb-20 px-4 md:px-6 overflow-hidden gradient-bg min-h-screen flex items-center"
+    >
+      <div
+        class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-20 items-center"
+      >
+        <div class="z-10 text-center lg:text-left order-2 lg:order-1">
+          <h1
+            class="text-5xl md:text-7xl lg:text-8xl font-serif leading-[1.1] mb-6 text-balance italic"
+          >
+            Turn your links into a
+            <span class="text-pickle-accent not-italic font-bold"
+              >lifestyle brand.</span
+            >
+          </h1>
+          <p
+            class="text-lg md:text-xl text-gray-600 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed"
+          >
+            The ultimate platform for modern creators. Build shoppable boards,
+            automate your engagement, and track every conversion with elegance.
+          </p>
+
+          <div
+            class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start"
+          >
+            <div class="relative group w-full sm:w-auto">
+              <div
+                class="absolute -inset-1 bg-gradient-to-r from-pickle-400 to-pickle-600 rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"
+              ></div>
+              <input
+                type="text"
+                placeholder="pickle.live/username"
+                class="relative w-full sm:w-64 px-6 py-4 rounded-full border-none focus:ring-2 focus:ring-pickle-500 bg-white shadow-xl text-lg outline-none"
+              />
+            </div>
+            <button
+              class="bg-pickle-accent text-white px-8 py-4 rounded-full text-lg font-bold hover:scale-105 transition-transform shadow-lg w-full sm:w-auto"
+            >
+              Claim your link
+            </button>
+          </div>
+
+          <div
+            class="mt-8 flex items-center justify-center lg:justify-start gap-4 text-sm text-gray-500"
+          >
+            <div class="flex -space-x-2">
+              <img
+                src="/placeholder.svg?height=32&width=32"
+                class="w-8 h-8 rounded-full border-2 border-cream"
+              />
+              <img
+                src="/placeholder.svg?height=32&width=32"
+                class="w-8 h-8 rounded-full border-2 border-cream"
+              />
+              <img
+                src="/placeholder.svg?height=32&width=32"
+                class="w-8 h-8 rounded-full border-2 border-cream"
+              />
+            </div>
+            <span>Join 5,000+ top creators using Pickle</span>
+          </div>
+        </div>
+
+        <div class="relative order-1 lg:order-2">
+          <div class="relative z-10 float-animation">
+            <!-- src="/images/hero-image-png.png" -->
+            <img
+              src="	https://d3mm0hr4pcjpix.cloudfront.net/wp/Go-Viral-1.png"
+              alt="Pickle Dashboard and Mobile AutoDM"
+              class="w-full max-w-xl lg:max-w-none mx-auto lg:transform lg:scale-110"
+            />
+          </div>
+          <!-- Decorative Elements -->
+          <div
+            class="absolute -top-10 -right-10 w-40 h-40 bg-pickle-200 rounded-full blur-3xl opacity-30"
+          ></div>
+          <div
+            class="absolute -bottom-20 -left-20 w-64 h-64 bg-pickle-300 rounded-full blur-3xl opacity-20"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="border-y border-pickle-100 bg-white">
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 divide-x divide-pickle-100"
+      >
+        <div class="p-8 text-center">
+          <div class="text-3xl font-bold text-pickle-accent mb-1">98%</div>
+          <div
+            class="text-xs uppercase tracking-widest text-gray-400 font-bold"
+          >
+            Faster Response
+          </div>
+        </div>
+        <div class="p-8 text-center">
+          <div class="text-3xl font-bold text-pickle-accent mb-1">3.2x</div>
+          <div
+            class="text-xs uppercase tracking-widest text-gray-400 font-bold"
+          >
+            Conversion Lift
+          </div>
+        </div>
+        <div class="p-8 text-center">
+          <div class="text-3xl font-bold text-pickle-accent mb-1">15min</div>
+          <div
+            class="text-xs uppercase tracking-widest text-gray-400 font-bold"
+          >
+            Avg. Setup Time
+          </div>
+        </div>
+        <div class="p-8 text-center">
+          <div class="text-3xl font-bold text-pickle-accent mb-1">∞</div>
+          <div
+            class="text-xs uppercase tracking-widest text-gray-400 font-bold"
+          >
+            Scalability
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 px-4 md:px-6 bg-white overflow-hidden">
+      <div class="max-w-7xl mx-auto space-y-12 md:space-y-20">
+        <!-- Feature 1: Boost Engagement (Inspired by screenshot) -->
+        <div
+          class="feature-card-light p-8 md:p-16 flex flex-col lg:flex-row items-center gap-12 lg:gap-20"
+        >
+          <div class="w-full lg:w-1/2 order-2 lg:order-1">
+            <h3
+              class="text-4xl text-pickle-accent md:text-6xl font-bold mb-6 tracking-tight"
+            >
+              Boost Engagement!
+            </h3>
+            <p class="text-xl text-gray-600 mb-10 leading-relaxed max-w-lg">
+              <!-- Auto-respond to every Instagram comment in a DM. Keep your
+              audience (and the algorithm) happy — and watch your revenue grow. -->
+              Ensure your discounts, offers, or exclusives are going to only
+              real, actual Instagram followers with Ask for a Follow automation.
+            </p>
+            <a
+              href="#"
+              class="inline-flex items-center gap-2 bg-pickle-accent text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-pickle-900 transition-colors shadow-lg shadow-blue-600/20"
+            >
+              Start For Free
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M14 5l7 7m0 0l-7 7m7-7H3"
+                />
+              </svg>
+            </a>
+          </div>
+          <div class="w-full lg:w-1/2 relative order-1 lg:order-2">
+            <div class="relative rounded-3xl overflow-hidden aspect-[4/3]">
+              <img
+                src="/images/following.png"
+                alt="Creator Engagement"
+                class="w-full h-full object-cover"
+              />
+
+              <!-- Notification Badge -->
+              <div class="absolute top-1/3 right-12 float-animation">
+                <div class="notif-badge">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                    />
+                  </svg>
+                  9994
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 2: Convert More Followers (Inspired by screenshot) -->
+        <div
+          class="feature-card-light p-8 md:p-16 flex flex-col lg:flex-row items-center gap-12 lg:gap-20"
+        >
+          <div class="w-full lg:w-1/3 relative">
+            <div class="relative rounded-3xl overflow-hidden aspect-[4/3]">
+              <img
+                src="/images/autoDM_Image.png"
+                alt="Convert Followers"
+                class="w-full h-full object-cover"
+              />
+              <!-- Floating Follower Automation UI -->
+            </div>
+          </div>
+          <div class="w-full lg:w-1/2">
+            <h3
+              class="text-4xl md:text-6xl mb-6 tracking-tight text-pickle-accent not-italic font-bold"
+            >
+              AutoDM: Instant Engagement
+            </h3>
+            <p class="text-xl text-gray-600 mb-10 leading-relaxed max-w-lg">
+              <!-- Ensure your discounts, offers, or exclusives are going to only
+              real, actual Instagram followers with Ask for a Follow automation. -->
+              Auto-respond to every Instagram comment in a DM. Keep your
+              audience (and the algorithm) happy — and watch your revenue grow.
+            </p>
+            <a
+              href="#"
+              class="bg-pickle-accent inline-flex items-center gap-2 px-8 py-4 rounded-full text-lg font-bold hover:opacity-90 transition-all shadow-lg shadow-pickle-900/10 text-white"
+            >
+              Let's Setup
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M14 5l7 7m0 0l-7 7m7-7H3"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Feature 3: Data-Driven Earnings (Consolidating the analytics screenshot) -->
+        <div
+          class="feature-card-light p-8 md:p-16 flex flex-col lg:flex-row items-center gap-12 lg:gap-20"
+        >
+          <div class="w-full lg:w-1/2 order-2 lg:order-1">
+            <h3 class="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
+              Data-Driven Earnings
+            </h3>
+            <p class="text-xl text-gray-600 mb-10 leading-relaxed max-w-lg">
+              Understand your audience, see what converts, and make data-driven
+              decisions to maximize your earnings with unified analytics.
+            </p>
+            <a
+              href="#"
+              class="inline-flex items-center gap-2 bg-pickle-accent text-white px-8 py-4 rounded-full text-lg font-bold hover:opacity-90 transition-all shadow-lg shadow-pickle-900/10"
+            >
+              View Demo
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </a>
+          </div>
+          <div
+            class="w-full lg:w-1/2 relative order-1 lg:order-2 flex justify-center"
+          >
+            <div
+              class="bg-white rounded-[32px] p-8 shadow-2xl overflow-hidden border border-pickle-100 max-w-sm w-full"
+            >
+              <div class="mb-8">
+                <div
+                  class="text-sm text-gray-400 font-bold uppercase tracking-widest mb-1"
+                >
+                  Revenue & Clicks
+                </div>
+                <div class="flex items-end gap-4 mb-4">
+                  <div class="text-3xl font-bold">$1,250</div>
+                  <div class="text-lg font-medium text-gray-500">
+                    5,400 <span class="text-xs uppercase">clicks</span>
+                  </div>
+                </div>
+                <div class="flex gap-1 h-32 items-end">
+                  <div class="w-full bg-pickle-100 rounded-t-lg h-[40%]"></div>
+                  <div class="w-full bg-pickle-200 rounded-t-lg h-[65%]"></div>
+                  <div
+                    class="w-full bg-pickle-accent rounded-t-lg h-[90%]"
+                  ></div>
+                  <div class="w-full bg-pickle-200 rounded-t-lg h-[55%]"></div>
+                  <div class="w-full bg-pickle-100 rounded-t-lg h-[75%]"></div>
+                </div>
+              </div>
+              <div class="p-4 bg-gray-50 rounded-2xl border border-gray-100">
+                <div class="text-xs font-bold text-gray-400 uppercase mb-2">
+                  Payouts Overview
+                </div>
+                <div class="font-bold text-gray-800">
+                  $450
+                  <span class="text-[10px] text-gray-400 font-medium"
+                    >(Processing)</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase -->
+
+    <section class="py-16 md:py-20 bg-slate-50 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+        <p class="text-center text-slate-500 text-lg font-medium">
+          Join thousands of creators already growing with Pickle
+        </p>
+      </div>
+      <div class="creators-marquee py-8">
+        <div
+          class="creators-marquee-content flex items-end gap-6 md:gap-8 px-4"
+        >
+          <!-- Creator 1 -->
+          <div
+            class="creator-card flex-shrink-0 w-48 md:w-56 h-72 md:h-80 rounded-2xl overflow-hidden relative shadow-2xl"
+          >
+            <img
+              src="https://dume7j7ox51lz.cloudfront.net/media/creator_heroes/Screenshot_from_2025-12-25_16-36-15.png"
+              alt="Bessie Cooper"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/10 to-transparent"
+            ></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <h4 class="text-white font-bold text-lg">Sample 1</h4>
+              <p
+                class="text-slate-200 text-xs font-medium uppercase tracking-wider"
+              >
+                Fashion Influencer
+              </p>
+            </div>
+          </div>
+
+          <!-- Creator 2 -->
+          <div
+            class="creator-card flex-shrink-0 w-48 md:w-56 h-72 md:h-80 rounded-2xl overflow-hidden relative shadow-2xl"
+          >
+            <img
+              src="https://dume7j7ox51lz.cloudfront.net/media/creator_heroes/sumit.jpg"
+              alt="_bandreee"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/10 to-transparent"
+            ></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <h4 class="text-white font-bold text-lg">@sumitpatil</h4>
+              <p
+                class="text-slate-200 text-xs font-medium uppercase tracking-wider"
+              >
+                Lifestyle Creator
+              </p>
+            </div>
+          </div>
+
+          <!-- Creator 3 -->
+          <div
+            class="creator-card flex-shrink-0 w-48 md:w-56 h-72 md:h-80 rounded-2xl overflow-hidden relative shadow-2xl"
+          >
+            <img
+              src="https://dume7j7ox51lz.cloudfront.net/media/creator_heroes/vaisnavi2.webp"
+              alt="@vaisnavi2"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/10 to-transparent"
+            ></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <h4 class="text-white font-bold text-lg">Darrell Steward</h4>
+              <p
+                class="text-slate-200 text-xs font-medium uppercase tracking-wider"
+              >
+                Beauty Blogger
+              </p>
+            </div>
+          </div>
+
+          <!-- Creator 4 -->
+          <div
+            class="creator-card flex-shrink-0 w-48 md:w-56 h-72 md:h-80 rounded-2xl overflow-hidden relative shadow-2xl"
+          >
+            <img
+              src="https://dume7j7ox51lz.cloudfront.net/media/creator_heroes/Screenshot_from_2025-12-25_16-36-15.png"
+              alt="Marvin McKinney"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/10 to-transparent"
+            ></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <h4 class="text-white font-bold text-lg">Sumit Patil</h4>
+              <p
+                class="text-slate-200 text-xs font-medium uppercase tracking-wider"
+              >
+                Travel Vlogger
+              </p>
+            </div>
+          </div>
+
+          <!-- Creator 5 -->
+          <div
+            class="creator-card flex-shrink-0 w-48 md:w-56 h-72 md:h-80 rounded-2xl overflow-hidden relative shadow-2xl"
+          >
+            <img
+              src="https://dume7j7ox51lz.cloudfront.net/media/creator_heroes/vaisnavi2.webp"
+              alt="Devon Lane"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/10 to-transparent"
+            ></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <h4 class="text-white font-bold text-lg">Devon Lane</h4>
+              <p
+                class="text-slate-200 text-xs font-medium uppercase tracking-wider"
+              >
+                Tech Reviewer
+              </p>
+            </div>
+          </div>
+
+          <!-- Creator 6 -->
+          <div
+            class="creator-card flex-shrink-0 w-48 md:w-56 h-72 md:h-80 rounded-2xl overflow-hidden relative shadow-2xl"
+          >
+            <img
+              src="https://dume7j7ox51lz.cloudfront.net/media/creator_heroes/Screenshot_from_2025-12-25_16-36-15.png"
+              alt="Cameron Williamson"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/10 to-transparent"
+            ></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <h4 class="text-white font-bold text-lg">Cameron Williamson</h4>
+              <p
+                class="text-slate-200 text-xs font-medium uppercase tracking-wider"
+              >
+                Fitness Influencer
+              </p>
+            </div>
+          </div>
+
+          <!-- Creator 7 -->
+          <div
+            class="creator-card flex-shrink-0 w-48 md:w-56 h-72 md:h-80 rounded-2xl overflow-hidden relative shadow-2xl"
+          >
+            <img
+              src="https://dume7j7ox51lz.cloudfront.net/media/creator_heroes/vaisnavi2.webp"
+              alt="Brooklyn Simmons"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/10 to-transparent"
+            ></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <h4 class="text-white font-bold text-lg">Brooklyn Simmons</h4>
+              <p
+                class="text-slate-200 text-xs font-medium uppercase tracking-wider"
+              >
+                Food Blogger
+              </p>
+            </div>
+          </div>
+
+          <!-- Creator 8 -->
+          <div
+            class="creator-card flex-shrink-0 w-48 md:w-56 h-72 md:h-80 rounded-2xl overflow-hidden relative shadow-2xl"
+          >
+            <img
+              src="/placeholder.svg?height=320&width=224"
+              alt="Leslie Alexander"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/10 to-transparent"
+            ></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <h4 class="text-white font-bold text-lg">Leslie Alexander</h4>
+              <p
+                class="text-slate-200 text-xs font-medium uppercase tracking-wider"
+              >
+                Gaming Streamer
+              </p>
+            </div>
+          </div>
+
+          <!-- Duplicate set for seamless loop -->
+          <!-- Creator 1 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section
+      id="pricing"
+      class="py-16 md:py-24 bg-slate-50 relative overflow-hidden"
+    >
+      <!-- Background decoration -->
+
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-pickle-500/10 to-transparent pointer-events-none"
+      ></div>
+
+      <div
+        class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal"
+      >
+        <div
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pickle-500/10 border border-pickle-500/20 mb-6"
+        >
+          <span
+            class="text-pickle-700 text-sm font-bold uppercase tracking-widest"
+            >🚀 Join 50,000+ creators</span
+          >
+        </div>
+
+        <!-- <h2 class="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-6">
+          <span class="text-slate-900">Ready to turn content</span><br />
+          <span class="text-slate-900">into </span>
+          <span class="text-pickle-600">real income</span>
+          <span class="text-slate-900">?</span>
+        </h2> -->
+
+        <h2 class="text-4xl md:text-6xl font-serif mb-8 italic">
+          Ready to own <br /><span class="not-italic font-bold"
+            >your digital storefront?</span
+          >
+        </h2>
+
+        <p class="text-lg md:text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
+          Stop juggling tools. Start with Pickle free and upgrade as you grow.
+          No credit card required.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+          <a
+            href="#"
+            class="bg-pickle-accent text-white px-8 py-4 rounded-full text-lg font-semibold text-white animate-pulse-glow"
+          >
+            Get Started Free
+          </a>
+          <a
+            href="#"
+            class="btn-secondary px-8 py-4 rounded-full text-lg font-semibold text-slate-700 flex items-center justify-center gap-2 border-slate-200 bg-white hover:bg-slate-50"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+              />
+            </svg>
+            Book a Demo
+          </a>
+        </div>
+
+        <div
+          class="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500 font-medium"
+        >
+          <div class="flex items-center gap-2">
+            <svg
+              class="w-5 h-5 text-pickle-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            Free forever plan
+          </div>
+          <div class="flex items-center gap-2">
+            <svg
+              class="w-5 h-5 text-pickle-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            No credit card
+          </div>
+          <div class="flex items-center gap-2">
+            <svg
+              class="w-5 h-5 text-pickle-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            5 min setup
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+      class="py-10 px-6 md:px-12 lg:px-20 bg-white/50"
+      data-scroll-section
+    >
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
+          <!-- Brand -->
+          <div class="col-span-2">
+            <div class="col-span-2">
+              <a href="#" class="inline-flex items-center mb-4">
+                <div class="w-14 h-14 md:w-16 md:h-16">
+                  <img
+                    src="https://d3gja8ibqmfnox.cloudfront.net/static/images/logo/logo.png"
+                    alt="Pickle logo"
+                    class="w-full h-full object-contain"
+                  />
+                </div>
+              </a>
+            </div>
+
+            <p class="text-gray-600 mb-4 max-w-xs">
+              Turn your links into a lifestyle brand. The creator commerce
+              platform for modern influencers.
+            </p>
+          </div>
+
+          <!-- Product -->
+          <div>
+            <h4 class="font-semibold text-gray-800 mb-4">Product</h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-emerald-600 transition-colors"
+                  >Features</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-emerald-600 transition-colors"
+                  >Pricing</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-emerald-600 transition-colors"
+                  >Templates</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-emerald-600 transition-colors"
+                  >Integrations</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Company -->
+          <div>
+            <h4 class="font-semibold text-gray-800 mb-4">Company</h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-emerald-600 transition-colors"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-emerald-600 transition-colors"
+                  >Blog</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-emerald-600 transition-colors"
+                  >Careers</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-emerald-600 transition-colors"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Legal -->
+          <div>
+            <h4 class="font-semibold text-gray-800 mb-4">Legal</h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-emerald-600 transition-colors"
+                  >Privacy</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-emerald-600 transition-colors"
+                  >Terms</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-emerald-600 transition-colors"
+                  >Cookies</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-dark-800 gap-4"
+        >
+          <p class="text-dark-500 text-sm">
+            © 2026 Pickle. All rights reserved.
+          </p>
+          <div class="flex items-center gap-4">
+            <a
+              href="#"
+              class="text-dark-400 hover:text-white transition-colors"
+              aria-label="Twitter"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                />
+              </svg>
+            </a>
+            <a
+              href="#"
+              class="text-dark-400 transition-colors"
+              aria-label="Instagram"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                />
+              </svg>
+            </a>
+            <a
+              href="#"
+              class="text-dark-400 transition-colors"
+              aria-label="YouTube"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+                />
+              </svg>
+            </a>
+            <a
+              href="#"
+              class="text-dark-400 transition-colors"
+              aria-label="LinkedIn"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Simple Navbar Scroll Effect
+      window.addEventListener("scroll", () => {
+        const nav = document.querySelector("nav");
+        if (window.scrollY > 50) {
+          nav.classList.add("py-2");
+          nav.classList.remove("py-4");
+        } else {
+          nav.classList.add("py-4");
+          nav.classList.remove("py-2");
+        }
+      });
+
+      // Intersection Observer for fade-in animations
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("opacity-100", "translate-y-0");
+              entry.target.classList.remove("opacity-0", "translate-y-10");
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      // Add initial classes for animation
+      document.querySelectorAll("section > div").forEach((div) => {
+        div.classList.add(
+          "transition-all",
+          "duration-1000",
+          "ease-out",
+          "opacity-0",
+          "translate-y-10"
+        );
+        observer.observe(div);
+      });
+    </script>
+  </body>
+</html>
